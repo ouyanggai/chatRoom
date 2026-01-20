@@ -1,0 +1,135 @@
+<svg viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义样式 -->
+  <defs>
+    <style>
+      .title { font-size: 24px; font-weight: bold; fill: #333; }
+      .subtitle { font-size: 16px; font-weight: bold; fill: #555; }
+      .text { font-size: 14px; fill: #666; }
+      .small-text { font-size: 12px; fill: #888; }
+      .box { fill: #fff; stroke: #333; stroke-width: 2; }
+      .client-box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; }
+      .server-box { fill: #fff3e0; stroke: #f57c00; stroke-width: 2; }
+      .feature-box { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2; }
+      .arrow { stroke: #666; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-bi { stroke: #1976d2; stroke-width: 2; fill: none; marker-end: url(#arrowhead-blue); marker-start: url(#arrowhead-blue-start); }
+    </style>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#666" />
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#1976d2" />
+    </marker>
+    <marker id="arrowhead-blue-start" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto">
+      <polygon points="10 0, 0 3, 10 6" fill="#1976d2" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="500" y="35" text-anchor="middle" class="title">多房间在线聊天室 - 功能架构图</text>
+  
+  <!-- 客户端区域 -->
+  <g id="client-area">
+    <rect x="50" y="80" width="380" height="650" rx="10" class="client-box"/>
+    <text x="240" y="110" text-anchor="middle" class="subtitle">前端 (原生 HTML/CSS/JS)</text>
+    
+    <!-- 用户界面层 -->
+    <rect x="70" y="130" width="340" height="180" rx="5" class="box"/>
+    <text x="240" y="155" text-anchor="middle" class="subtitle">1. 用户界面层</text>
+    
+    <text x="90" y="185" class="text">登录界面:</text>
+    <text x="110" y="205" class="small-text">• 昵称输入框</text>
+    <text x="110" y="225" class="small-text">• 房间选择下拉框</text>
+    <text x="110" y="245" class="small-text">• 加入按钮</text>
+    
+    <text x="250" y="185" class="text">聊天界面:</text>
+    <text x="270" y="205" class="small-text">• 消息列表区域</text>
+    <text x="270" y="225" class="small-text">• 消息输入框</text>
+    <text x="270" y="245" class="small-text">• 在线用户列表</text>
+    <text x="270" y="265" class="small-text">• 发送按钮</text>
+    <text x="270" y="285" class="small-text">• 房间名称显示</text>
+    
+    <!-- WebSocket客户端 -->
+    <rect x="70" y="330" width="340" height="140" rx="5" class="box"/>
+    <text x="240" y="355" text-anchor="middle" class="subtitle">2. WebSocket 客户端</text>
+    
+    <text x="90" y="385" class="text">连接管理:</text>
+    <text x="110" y="405" class="small-text">• ws.onopen - 连接建立</text>
+    <text x="110" y="425" class="small-text">• ws.onmessage - 接收消息</text>
+    <text x="110" y="445" class="small-text">• ws.send() - 发送消息</text>
+    
+    <!-- 客户端逻辑 -->
+    <rect x="70" y="490" width="340" height="220" rx="5" class="box"/>
+    <text x="240" y="515" text-anchor="middle" class="subtitle">3. 客户端逻辑</text>
+    
+    <text x="90" y="545" class="text">消息类型处理:</text>
+    <text x="110" y="565" class="small-text">• getRooms - 获取房间列表</text>
+    <text x="110" y="585" class="small-text">• join - 加入房间</text>
+    <text x="110" y="605" class="small-text">• chat - 发送聊天消息</text>
+    <text x="110" y="625" class="small-text">• createRoom - 创建房间(管理员)</text>
+    
+    <text x="90" y="655" class="text">数据渲染:</text>
+    <text x="110" y="675" class="small-text">• 更新房间列表</text>
+    <text x="110" y="695" class="small-text">• 显示聊天消息</text>
+  </g>
+  
+  <!-- 服务端区域 -->
+  <g id="server-area">
+    <rect x="570" y="80" width="380" height="650" rx="10" class="server-box"/>
+    <text x="760" y="110" text-anchor="middle" class="subtitle">后端 (Node.js)</text>
+    
+    <!-- HTTP服务器 -->
+    <rect x="590" y="130" width="340" height="120" rx="5" class="box"/>
+    <text x="760" y="155" text-anchor="middle" class="subtitle">1. HTTP 服务器</text>
+    
+    <text x="610" y="185" class="text">静态文件服务:</text>
+    <text x="630" y="205" class="small-text">• 路由处理 (req.url)</text>
+    <text x="630" y="225" class="small-text">• 返回 HTML/CSS/JS 文件</text>
+    
+    <!-- WebSocket服务器 -->
+    <rect x="590" y="270" width="340" height="160" rx="5" class="box"/>
+    <text x="760" y="295" text-anchor="middle" class="subtitle">2. WebSocket 服务器</text>
+    
+    <text x="610" y="325" class="text">连接管理:</text>
+    <text x="630" y="345" class="small-text">• connection - 新连接</text>
+    <text x="630" y="365" class="small-text">• message - 处理消息</text>
+    <text x="630" y="385" class="small-text">• close - 断开处理</text>
+    <text x="630" y="405" class="small-text">• 广播到房间所有用户</text>
+    
+    <!-- 数据管理 -->
+    <rect x="590" y="450" width="340" height="140" rx="5" class="box"/>
+    <text x="760" y="475" text-anchor="middle" class="subtitle">3. 数据管理 (内存)</text>
+    
+    <text x="610" y="505" class="text">数据结构:</text>
+    <text x="630" y="525" class="small-text">• rooms: Map&lt;房间名, 房间信息&gt;</text>
+    <text x="630" y="545" class="small-text">• 房间信息: { users: [] }</text>
+    <text x="630" y="565" class="small-text">• 用户信息: { id, name, room, ws }</text>
+    
+    <!-- 业务逻辑 -->
+    <rect x="590" y="610" width="340" height="100" rx="5" class="box"/>
+    <text x="760" y="635" text-anchor="middle" class="subtitle">4. 业务逻辑</text>
+    
+    <text x="630" y="665" class="small-text">• 创建/获取房间列表</text>
+    <text x="630" y="685" class="small-text">• 用户加入/离开房间</text>
+  </g>
+  
+  <!-- 连接箭头 -->
+  <path d="M 430 250 L 570 250" class="arrow-bi"/>
+  <text x="500" y="240" text-anchor="middle" class="small-text" fill="#1976d2">WebSocket</text>
+  <text x="500" y="255" text-anchor="middle" class="small-text" fill="#1976d2">双向通信</text>
+  
+  <path d="M 430 400 L 570 400" class="arrow"/>
+  <text x="500" y="390" text-anchor="middle" class="small-text">发送消息</text>
+  
+  <path d="M 570 450 L 430 450" class="arrow"/>
+  <text x="500" y="440" text-anchor="middle" class="small-text">广播消息</text>
+  
+  <!-- 核心功能标注 -->
+  <g id="features">
+    <rect x="200" y="750" width="600" height="30" rx="5" class="feature-box"/>
+    <text x="500" y="772" text-anchor="middle" class="text" font-weight="bold">
+      核心功能: 管理员创建房间 | 用户选择房间加入 | 房间内实时聊天 | 显示在线用户
+    </text>
+  </g>
+</svg>
